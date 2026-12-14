@@ -1,0 +1,15 @@
+{
+  "name": "飞升消失",
+  "id": "ascend",
+  "referenceDuration": 3.32,
+  "description": "先读清整句，再让强调词向上飞升，在高处渐渐消失",
+  "tags": ["天堂", "飞升", "飞翔", "升空", "天际"],
+  "version": 1,
+  "order": 3.5,
+  "features": {},
+  "minDuration": 2.8,
+  "maxChars": 10,
+  "energy": 0.6,
+  "accent": 1.8,
+  "controls": {"intensity": true, "accentAt": true}
+}

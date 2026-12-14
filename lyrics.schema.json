@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gentle Lyrics 歌曲与编排配置 v1",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "default": 1
+    },
+    "duration": {
+      "type": "number",
+      "minimum": 0.4
+    },
+    "song": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "artist": {
+          "type": "string"
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^assets/",
+          "description": "项目 assets/ 内的本地音频文件，相对项目根目录。"
+        },
+        "sourceStart": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.034,
+          "description": "播放时长；省略时为视频总时长减 audio.start。"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3.98,
+          "default": 1
+        }
+      },
+      "required": [
+        "src"
+      ]
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "moods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/line"
+      },
+      "minItems": 1
+    },
+    "karaoke": {
+      "type": "boolean",
+      "description": "逐字染色：字先以浅色出现，按逐字演唱时间染成实色"
+    },
+    "background": {
+      "type": "object",
+      "description": "画面风格与随机种子。同一首歌使用相同的风格和种子可复现画面。",
+      "properties": {
+        "design": {
+          "type": "string",
+          "enum": [
+            "bloom",
+            "vinyl",
+            "strings",
+            "sea",
+            "satin",
+            "alloy",
+            "reef",
+            "kinetic",
+            "ink",
+            "pop"
+          ],
+          "description": "花开、黑胶、弦光、夜航、绯缎、银翼、水母、电光、朱印、汽水"
+        },
+        "seed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "performance": {
+          "type": "object",
+          "description": "自动选择重点词动效，或使用可复用的自定义设计和画面风格",
+          "properties": {
+            "motion": {
+              "oneOf": [
+                {
+                  "enum": [
+                    "auto",
+                    "off"
+                  ]
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "lines": {
+              "type": "object"
+            },
+            "link": {
+              "enum": [
+                "auto",
+                "all",
+                "off"
+              ]
+            },
+            "style": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "required": [
+        "seed"
+      ]
+    }
+  },
+  "required": [
+    "duration",
+    "lines"
+  ],
+  "$defs": {
+    "line": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "description": "单个显示句，长歌词目前需要拆成多个显示句。"
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end": {
+          "type": "number",
+          "minimum": 0
+        },
+        "highlight": {
+          "type": "string",
+          "minLength": 1
+        },
+        "motion": {
+          "enum": [
+            "平静浮现",
+            "砸落",
+            "合拢",
+            "升起",
+            "飞升消失",
+            "飘散",
+            "坠落",
+            "心跳",
+            "远去"
+          ]
+        },
+        "sectionId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/word"
+          }
+        },
+        "plan": {
+          "$ref": "#/$defs/plan"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "motionParams": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "accentAt": {
+              "type": "number",
+              "minimum": 0
+            },
+            "closeSpread": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "closeSqueeze": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "accentMode": {
+          "enum": [
+            "auto",
+            "manual"
+          ]
+        },
+        "accentSource": {
+          "enum": [
+            "manual",
+            "template",
+            "alignment",
+            "transcript",
+            "beat"
+          ]
+        },
+        "timingSource": {
+          "enum": [
+            "manual"
+          ]
+        },
+        "alignment": {
+          "type": "object",
+          "description": "逐词对齐结果与一致性检查记录"
+        },
+        "accentTarget": {
+          "type": "object",
+          "description": "起音或衬词节拍的卡点依据"
+        },
+        "beatWords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/word"
+          },
+          "description": "连续衬词按音乐节拍分配的逐字时间；存在时优先于 words 用于逐字染色"
+        },
+        "effect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "text",
+            "charStart",
+            "charEnd"
+          ],
+          "description": "词效：贴在某个词上的代码生成贴纸或字形动作，在该词被唱到时触发",
+          "properties": {
+            "name": {
+              "enum": [
+                "吹动",
+                "颤抖",
+                "狂舞",
+                "神光",
+                "声波",
+                "羽毛",
+                "凤凰",
+                "火苗",
+                "天光",
+                "音符",
+                "下沉"
+              ]
+            },
+            "text": {
+              "type": "string"
+            },
+            "charStart": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "charEnd": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "negated": {
+              "type": "boolean",
+              "description": "词前有否定（别、不、不能），采用先动后稳住的变体"
+            },
+            "hits": {
+              "type": "array",
+              "maxItems": 16,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "description": "句内鼓点（时间轴秒数），供词效卡点"
+            }
+          }
+        }
+      },
+      "required": [
+        "text",
+        "start",
+        "end",
+        "highlight",
+        "motion"
+      ]
+    },
+    "section": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "type": {
+          "enum": [
+            "intro",
+            "verse",
+            "chorus",
+            "bridge",
+            "instrumental",
+            "outro",
+            "other"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end": {
+          "type": "number",
+          "minimum": 0
+        },
+        "moods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "energy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "start",
+        "end"
+      ]
+    },
+    "word": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "charStart": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "charEnd": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "text",
+        "charStart",
+        "charEnd",
+        "start",
+        "end"
+      ],
+      "description": "逐词对齐数据。时间为视频绝对秒数；字符位置按 Unicode 码点计数，左闭右开。当前仅校验与保存。"
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "emotion": {
+          "type": "string"
+        },
+        "intent": {
+          "type": "string"
+        },
+        "energy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "accentAt": {
+          "type": "number",
+          "minimum": 0
+        },
+        "reason": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "calm",
+            "lift",
+            "peak"
+          ],
+          "description": "全曲分层：calm 只逐字染色，lift 稍加动作，peak 为重点句"
+        }
+      },
+      "description": "未来自动编排的建议，不直接影响当前动画。accentAt 为视频绝对秒数。"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "平静浮现",
+  "id": "quiet",
+  "referenceDuration": 4.6,
+  "description": "轻轻浮现，安静停留",
+  "tags": [
+    "叙述",
+    "平静",
+    "过渡",
+    "温柔"
+  ],
+  "version": 1,
+  "order": 0,
+  "features": {
+    "hold": true
+  },
+  "minDuration": 1.8,
+  "maxChars": 10,
+  "energy": 0.1,
+  "accent": 0.8,
+  "controls": {
+    "intensity": true,
+    "accentAt": false
+  }
+}

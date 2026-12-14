@@ -1,0 +1,30 @@
+{
+  "name": "升起",
+  "id": "rise",
+  "referenceDuration": 3.32,
+  "description": "沿上行弧线出现，留下轻盈余影",
+  "tags": [
+    "希望",
+    "飞翔",
+    "天堂",
+    "梦"
+  ],
+  "version": 1,
+  "order": 3,
+  "features": {
+    "rising": true
+  },
+  "minDuration": 2.8,
+  "maxChars": 10,
+  "energy": 0.55,
+  "accent": 1.52,
+  "controls": {
+    "intensity": true,
+    "accentAt": true
+  },
+  "timing": {
+    "stagger": 0.075,
+    "attack": 0.35,
+    "entryEnd": 1.08
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "逐字染色",
+  "id": "sing",
+  "referenceDuration": 4.6,
+  "description": "整句淡淡浮现，唱到哪个字就染到哪个字，重点词轻轻亮起",
+  "tags": [
+    "叙述",
+    "温柔",
+    "跟唱",
+    "衬词"
+  ],
+  "timingNote": "按逐字时间染色；衬词按节拍点亮",
+  "version": 1,
+  "order": 9,
+  "features": {
+    "hold": true
+  },
+  "minDuration": 1.8,
+  "maxChars": 10,
+  "energy": 0.2,
+  "accent": 0.8,
+  "controls": {
+    "intensity": true,
+    "accentAt": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "飘散",
+  "id": "scatter",
+  "referenceDuration": 4.6,
+  "description": "字形碎片随风散开，渐渐消失",
+  "tags": [
+    "消失",
+    "离开",
+    "忘记",
+    "风"
+  ],
+  "version": 1,
+  "order": 4,
+  "features": {
+    "fragments": true
+  },
+  "minDuration": 2.8,
+  "maxChars": 10,
+  "energy": 0.4,
+  "accent": 2.9,
+  "controls": {
+    "intensity": true,
+    "accentAt": true
+  },
+  "timing": {
+    "stagger": 0.035,
+    "attack": 0.08,
+    "entryEnd": 0.82
+  }
+}

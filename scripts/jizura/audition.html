@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>歌词动效试听 · JIZURA</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{--key:#ceff49;--muted:#a4a5ac;background:#111215;color:#fafaf9;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100svh;display:grid;place-items:center}
+main{display:flex;align-items:center;gap:clamp(38px,6vw,104px);width:max-content;padding:28px}
+#viewport{position:relative;overflow:hidden;background:#08090a;height:min(calc(100svh - 68px),960px,89vw);aspect-ratio:9/16;box-shadow:0 18px 55px #0006;cursor:pointer;isolation:isolate}
+#viewport #root{width:1080px;height:1920px;transform-origin:0 0;--ink:#fff7e7;--accent:#ffd17c}
+.panel{width:clamp(315px,34vw,464px)}
+.mono,time{font:500 12px/1.5 ui-monospace,"SF Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+#brand{color:var(--key);letter-spacing:.16em;font-weight:700;display:flex;align-items:center;gap:10px}
+#brand:before{content:"";width:22px;height:15px;transform:skew(-18deg);background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)}
+h1{font-size:clamp(28px,3vw,42px);line-height:1.25;letter-spacing:-.04em;margin:19px 0 6px}
+.by{color:var(--muted);font-size:15px}
+button,input{font:inherit;cursor:pointer;color:inherit}
+button{border:none;background:transparent;transition:background .14s ease,color .14s ease}
+button:focus-visible,input:focus-visible,#viewport:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+#profiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:36px 0 12px}
+#profiles button{position:relative;padding:0 0 9px;background:#202125;border-radius:9px;font-size:14px;overflow:hidden;border:2px solid transparent}
+#profiles button[aria-pressed=true]{border-color:var(--key);color:var(--key)}
+#profiles button:hover{background:#2d3037}
+#profiles i{display:grid;place-items:center;height:80px;font:400 40px/1 StageBlack;overflow:hidden;margin-bottom:8px}
+#profiles i span{display:inline-block;transform:rotate(-10deg)}
+#profiles i.z{color:#c6ff00;background:repeating-linear-gradient(130deg,#181b0c 0 1px,#080808 1px 6px);text-shadow:3px 1px #fa15b6}
+#profiles i.y{background:#c8103f;color:white;font-family:StageSong}
+#profiles i.y span{transform:none;border:1px solid;padding:4px}
+#profiles i.p{background:radial-gradient(#fff5 1px,transparent 1.5px) 0 0/8px 8px,#82e6f2;color:#ff478d;text-shadow:2px 3px white,-1px -1px white}
+#profiles i.o{background:linear-gradient(#142743,#39667a);font-family:Xiaolai;color:#ffe0a8}
+#profiles i.o span{transform:none}
+.status{display:flex;align-items:center;justify-content:space-between;min-height:30px}
+#detail{font-size:13px;color:var(--muted)}
+#reroll{font-size:13px;color:var(--key);padding:5px 0 5px 10px;white-space:nowrap}
+#reroll:disabled{display:none}
+.transport{border-top:1px solid #303136;margin-top:32px;padding-top:28px}
+#scrub{width:100%;display:block;accent-color:var(--key);height:6px}
+.times,.controls,.shortcuts{display:flex;align-items:center}
+.times{justify-content:space-between;margin-top:9px;color:var(--muted)}
+.controls{gap:24px;justify-content:center;margin:3px auto 30px}
+.controls button{width:40px;height:40px;display:grid;place-items:center}
+.controls svg{width:23px;height:23px;fill:currentColor}
+.controls button:hover{color:var(--key)}
+.controls #toggle{width:63px;height:63px;border-radius:50%;background:var(--key);color:#111215}
+.controls #toggle:hover{background:#fff}
+#toggle .pause,#toggle.playing .play{display:none}#toggle.playing .pause{display:block}
+.shortcuts{gap:6px;justify-content:space-between}
+.shortcuts button{font-size:13px;flex:1;color:#d1d1d4;border:1px solid #383940;border-radius:22px;padding:8px 0}
+.shortcuts button:hover{color:white;background:#2c2d31}
+@media(max-width:780px),(max-aspect-ratio:1/1){
+main{flex-direction:column;gap:12px;width:100%;padding:12px 0 18px}
+#viewport{height:min(calc(100svh - 262px),163vw);min-height:320px}
+.panel{width:min(93vw,440px)}#profiles{margin:0 0 7px;gap:6px}#profiles i{display:none}
+#profiles button{padding:7px 0}#brand,h1,.by{display:none}
+#detail{text-align:center;min-height:20px;font-size:12px}.transport{padding-top:12px;border:none;margin:0}.controls{margin:-13px 0 8px}
+.controls #toggle{width:48px;height:48px}.shortcuts button{padding:6px 0}
+}
+</style>
+<script>@@gsap@@</script>
+<script>@@engine@@</script>
+</head>
+<body>
+<main>
+<div id="viewport" role="button" tabindex="0" aria-label="播放或暂停">@@stage@@</div>
+<section class="panel">
+<div id="brand" class="mono">JIZURA &nbsp; / &nbsp; 歌词动效试听</div>
+<h1 id="title"></h1><div class="by" id="by"></div>
+<div id="profiles" aria-label="选择风格"></div>
+<div class="status"><p id="detail" aria-live="polite"></p><button id="reroll" disabled>换个排法</button></div>
+<div class="transport">
+<input id="scrub" type="range" min="0" step=".01" value="0" aria-label="歌曲进度">
+<div class="times"><time id="now"></time><time id="duration"></time></div>
+<div class="controls">
+<button id="prev" aria-label="上一句"><svg viewBox="0 0 24 24"><path d="M5 4h2v16H5zm14 0L8 12l11 8z"/></svg></button>
+<button id="toggle" aria-label="播放"><svg viewBox="0 0 24 24"><path class="play" d="M6 3v18l15-9z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+<button id="next" aria-label="下一句"><svg viewBox="0 0 24 24"><path d="M17 4h2v16h-2zM5 4v16l11-8z"/></svg></button>
+</div></div>
+<div class="shortcuts" id="jumps"></div>
+</section>
+</main>
+<audio id="track" preload="auto" src="@@audio@@"></audio>
+<script>
+(()=>{
+  const meta=@@metadata@@;
+  const $=id=>document.getElementById(id),app=window.jizuraStudy;
+  const {rows,plans}=app,audio=$('track'),view=$('viewport'),progress=$('scrub');
+  const takes=@@alternatives@@;
+  const base=plans.map(p=>({cuts:p.cuts,events:p.events}));
+  const chosen=plans.map(()=>new Set());
+  const clips=[...view.querySelectorAll('.clip[data-start]')].map(el=>[el,+el.dataset.start,+el.dataset.start+(+el.dataset.duration)]);
+  const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  const chorus=rows.find(l=>l.sectionType==='chorus'&&!l.locked&&l.start>meta.duration*.64)||rows.find(l=>l.sectionType==='chorus'&&!l.locked)||rows.find(l=>!l.locked)||rows[0];
+  let time=Math.min(chorus.start+.82,chorus.end-.1),style=0,raf;
+  const beatOffset=meta.audio.sourceStart-meta.audio.start;
+  $('title').textContent=meta.song.title;
+  $('by').textContent=meta.song.artist;
+  $('duration').textContent=stamp(meta.duration);
+  progress.max=meta.duration;
+  audio.volume=Math.min(1,meta.audio.volume);
+  function fit(){view.querySelector('#root').style.transform='scale('+view.clientWidth/1080+')';}
+  new ResizeObserver(fit).observe(view);fit();
+  function draw(t){
+    time=Math.max(0,Math.min(meta.duration-.001,t));
+    for(const [el,a,b] of clips){
+      const on=time>=a&&time<b;
+      if(el.hidden===on)el.hidden=!on;
+    }
+    window.__timelines.moonwords.time(time,true);
+    progress.value=time;
+    $('now').textContent=stamp(time);
+    const row=rows.find(l=>time>=l.start&&time<l.end);
+    const info=meta.stats[style];
+    const label=!info?'原版 · 保留整首编排':row?.locked?'此句已锁定，沿用原版':!row?'间奏':info.name+' · '+info.cuts+' 个歌词镜头';
+    const reroll=$('reroll');
+    reroll.disabled=!info||!row||row.locked;
+    const action=chosen[style]?.has(row?.id)?'恢复此句':'重排此句';
+    if(reroll.textContent!==action)reroll.textContent=action;
+    if($('detail').textContent!==label)$('detail').textContent=label;
+  }
+  function seek(t){
+    draw(t);
+    if(audio.readyState)audio.currentTime=Math.max(0,time+beatOffset);
+  }
+  function loop(){
+    if(audio.paused)return;
+    draw(audio.currentTime-beatOffset);
+    if(time>=meta.duration-.002){audio.pause();return;}
+    raf=requestAnimationFrame(loop);
+  }
+  function toggle(){
+    if(!audio.paused)return audio.pause();
+    if(time>=meta.duration-.02||audio.ended)seek(0);
+    audio.play().catch(()=>{$('detail').textContent='无法播放音频，请使用 Chrome 打开此文件';});
+  }
+  audio.onplay=()=>{cancelAnimationFrame(raf);loop();$('toggle').classList.add('playing');$('toggle').setAttribute('aria-label','暂停');};
+  audio.onpause=()=>{cancelAnimationFrame(raf);$('toggle').classList.remove('playing');$('toggle').setAttribute('aria-label','播放');};
+  $('toggle').onclick=view.onclick=toggle;
+  $('reroll').onclick=()=>{
+    const row=rows.find(l=>time>=l.start&&time<l.end),set=chosen[style];
+    if(!row||row.locked||!set)return;
+    if(set.has(row.id))set.delete(row.id);else set.add(row.id);
+    const a=base[style],b=takes[style],plan=plans[style];
+    plan.cuts=a.cuts.map((c,k)=>set.has(rows[c.line].id)?b.cuts[k]:c);
+    const useAlt=e=>set.has(rows.find(r=>e.t>=r.start&&e.t<r.end)?.id);
+    plan.events=a.events.filter(e=>!useAlt(e)).concat(b.events.filter(useAlt)).sort((x,y)=>x.t-y.t);
+    draw(time);app.paint(time,true);
+  };
+  $('prev').onclick=()=>seek(rows.findLast(r=>r.start<time-.45)?.start||0);
+  $('next').onclick=()=>seek(rows.find(r=>r.start>time+.05)?.start??time);
+  progress.oninput=()=>seek(+progress.value);
+  document.addEventListener('keydown',e=>{
+    if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle();}
+    if(e.key==='Enter'&&e.target===view)toggle();
+  });
+  function select(i){
+    style=i;app.select(i);
+    document.body.style.setProperty('--key',['#ceff49','#ff6679','#7ae8f2','#ffda9e'][i]||'white');
+    [...$('profiles').children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+    draw(time);
+  }
+  [...plans.map(p=>p.profile.name),'原版'].forEach((name,i)=>{
+    const el=document.createElement('button'),icon=document.createElement('i'),span=document.createElement('span');
+    span.textContent=[...chorus.highlight||chorus.text][0];icon.className='zypo'[i];
+    icon.setAttribute('aria-hidden','true');icon.append(span);el.append(icon,name);
+    el.onclick=()=>select(i);$('profiles').append(el);
+  });
+  const verse=rows.find(l=>l.sectionType==='verse'&&!l.locked);
+  const lock=rows.find(l=>l.sectionType==='chorus'&&l.locked)||rows.find(l=>l.locked);
+  for(const [label,at] of [['从头听',0],['主歌',verse?.start],['副歌',chorus.start],['锁定句',lock?.start]]){
+    if(at==null)continue;
+    const el=document.createElement('button');el.textContent=label;
+    el.onclick=()=>{seek(at);if(audio.paused)toggle();};$('jumps').append(el);
+  }
+  audio.onloadedmetadata=()=>seek(time);
+  seek(time);select(0);
+  Promise.all([document.fonts.ready,app.loaded]).then(()=>app.paint(time,true));
+})();
+</script>
+</body>
+</html>

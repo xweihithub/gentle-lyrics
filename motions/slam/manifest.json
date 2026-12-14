@@ -1,0 +1,30 @@
+{
+  "name": "砸落",
+  "id": "slam",
+  "referenceDuration": 4.35,
+  "description": "重点词落下、压扁，再回弹",
+  "tags": [
+    "坚定",
+    "倔强",
+    "决心",
+    "坚持"
+  ],
+  "version": 1,
+  "order": 1,
+  "features": {
+    "filter": true,
+    "flourish": true
+  },
+  "minDuration": 2.8,
+  "maxChars": 10,
+  "energy": 0.95,
+  "accent": 1.5,
+  "controls": {
+    "intensity": false,
+    "accentAt": true
+  },
+  "timing": {
+    "attack": 0.3,
+    "entryEnd": 0.8
+  }
+}

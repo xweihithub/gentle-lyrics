@@ -1,0 +1,28 @@
+{
+  "name": "坠落",
+  "id": "fall",
+  "referenceDuration": 4.6,
+  "description": "逐字缓慢下坠，像雨滴被拉长",
+  "tags": [
+    "眼泪",
+    "雨",
+    "失落",
+    "低落"
+  ],
+  "version": 1,
+  "order": 5,
+  "features": {},
+  "minDuration": 2.8,
+  "maxChars": 10,
+  "energy": 0.3,
+  "accent": 2.85,
+  "controls": {
+    "intensity": true,
+    "accentAt": true
+  },
+  "timing": {
+    "stagger": 0.055,
+    "attack": 0.2,
+    "entryEnd": 0.94
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "phoenix",
+  "name": "凤凰",
+  "description": "金红小凤凰收翼、振翅上扬，尾羽散成火星",
+  "triggers": ["凤凰", "凤鸟", "火凤"],
+  "avoid": ["砸落", "飞升消失", "飘散"],
+  "order": 6.5,
+  "linger": 0,
+  "sample": {"text": "才能出现凤凰", "word": "凤凰", "motion": "升起"}
+}

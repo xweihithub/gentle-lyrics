@@ -1,0 +1,282 @@
+[
+  {
+    "name": "平静浮现",
+    "id": "quiet",
+    "referenceDuration": 4.6,
+    "description": "轻轻浮现，安静停留",
+    "tags": [
+      "叙述",
+      "平静",
+      "过渡",
+      "温柔"
+    ],
+    "version": 1,
+    "order": 0,
+    "features": {
+      "hold": true
+    },
+    "minDuration": 1.8,
+    "maxChars": 10,
+    "energy": 0.1,
+    "accent": 0.8,
+    "controls": {
+      "intensity": true,
+      "accentAt": false
+    },
+    "text": "把心事轻轻说给风听",
+    "highlight": "心事"
+  },
+  {
+    "name": "砸落",
+    "id": "slam",
+    "referenceDuration": 4.35,
+    "description": "重点词落下、压扁，再回弹",
+    "tags": [
+      "坚定",
+      "倔强",
+      "决心",
+      "坚持"
+    ],
+    "version": 1,
+    "order": 1,
+    "features": {
+      "filter": true,
+      "flourish": true
+    },
+    "minDuration": 2.8,
+    "maxChars": 10,
+    "energy": 0.95,
+    "accent": 1.5,
+    "controls": {
+      "intensity": false,
+      "accentAt": true
+    },
+    "timing": {
+      "attack": 0.3,
+      "entryEnd": 0.8
+    },
+    "text": "我和我最后的倔强",
+    "highlight": "倔强"
+  },
+  {
+    "name": "合拢",
+    "id": "close",
+    "referenceDuration": 3.33,
+    "description": "两侧收拢，重点词拉紧",
+    "tags": [
+      "握紧",
+      "拥抱",
+      "不放",
+      "守护"
+    ],
+    "version": 1,
+    "order": 2,
+    "features": {},
+    "minDuration": 2.8,
+    "maxChars": 10,
+    "energy": 0.45,
+    "accent": 1.69,
+    "controls": {
+      "intensity": true,
+      "accentAt": true,
+      "closeSpread": true,
+      "closeSqueeze": true
+    },
+    "timing": {
+      "attack": 0.36,
+      "entryEnd": 1.13,
+      "variants": [
+        {
+          "controls": [
+            "closeSpread",
+            "closeSqueeze"
+          ],
+          "accent": 1.56,
+          "attack": 0.32,
+          "entryEnd": 1.2
+        }
+      ]
+    },
+    "text": "握紧双手绝对不放",
+    "highlight": "不放"
+  },
+  {
+    "name": "升起",
+    "id": "rise",
+    "referenceDuration": 3.32,
+    "description": "沿上行弧线出现，留下轻盈余影",
+    "tags": [
+      "希望",
+      "飞翔",
+      "天堂",
+      "梦"
+    ],
+    "version": 1,
+    "order": 3,
+    "features": {
+      "rising": true
+    },
+    "minDuration": 2.8,
+    "maxChars": 10,
+    "energy": 0.55,
+    "accent": 1.52,
+    "controls": {
+      "intensity": true,
+      "accentAt": true
+    },
+    "timing": {
+      "stagger": 0.075,
+      "attack": 0.35,
+      "entryEnd": 1.08
+    },
+    "text": "下一站是不是天堂",
+    "highlight": "天堂"
+  },
+  {
+    "name": "飞升消失",
+    "id": "ascend",
+    "referenceDuration": 3.32,
+    "description": "先读清整句，再让强调词向上飞升，在高处渐渐消失",
+    "tags": [
+      "天堂",
+      "飞升",
+      "飞翔",
+      "升空",
+      "天际"
+    ],
+    "version": 1,
+    "order": 3.5,
+    "features": {},
+    "minDuration": 2.8,
+    "maxChars": 10,
+    "energy": 0.6,
+    "accent": 1.8,
+    "controls": {
+      "intensity": true,
+      "accentAt": true
+    },
+    "text": "下一站是不是天堂",
+    "highlight": "天堂"
+  },
+  {
+    "name": "飘散",
+    "id": "scatter",
+    "referenceDuration": 4.6,
+    "description": "字形碎片随风散开，渐渐消失",
+    "tags": [
+      "消失",
+      "离开",
+      "忘记",
+      "风"
+    ],
+    "version": 1,
+    "order": 4,
+    "features": {
+      "fragments": true
+    },
+    "minDuration": 2.8,
+    "maxChars": 10,
+    "energy": 0.4,
+    "accent": 2.9,
+    "controls": {
+      "intensity": true,
+      "accentAt": true
+    },
+    "timing": {
+      "stagger": 0.035,
+      "attack": 0.08,
+      "entryEnd": 0.82
+    },
+    "text": "让往事随风散去",
+    "highlight": "往事"
+  },
+  {
+    "name": "坠落",
+    "id": "fall",
+    "referenceDuration": 4.6,
+    "description": "逐字缓慢下坠，像雨滴被拉长",
+    "tags": [
+      "眼泪",
+      "雨",
+      "失落",
+      "低落"
+    ],
+    "version": 1,
+    "order": 5,
+    "features": {},
+    "minDuration": 2.8,
+    "maxChars": 10,
+    "energy": 0.3,
+    "accent": 2.85,
+    "controls": {
+      "intensity": true,
+      "accentAt": true
+    },
+    "timing": {
+      "stagger": 0.055,
+      "attack": 0.2,
+      "entryEnd": 0.94
+    },
+    "text": "眼泪落在雨里",
+    "highlight": "眼泪"
+  },
+  {
+    "name": "心跳",
+    "id": "heartbeat",
+    "referenceDuration": 4.6,
+    "description": "重点词一强一弱，双拍后恢复平静",
+    "tags": [
+      "心动",
+      "紧张",
+      "害怕",
+      "期待"
+    ],
+    "timingNote": "固定双拍示范，尚未跟随音频节拍",
+    "version": 1,
+    "order": 6,
+    "features": {},
+    "minDuration": 2.8,
+    "maxChars": 10,
+    "energy": 0.65,
+    "accent": 1.57,
+    "controls": {
+      "intensity": true,
+      "accentAt": true
+    },
+    "timing": {
+      "attack": 0.22,
+      "entryEnd": 0.7
+    },
+    "text": "心动只在一瞬间",
+    "highlight": "心动"
+  },
+  {
+    "name": "远去",
+    "id": "recede",
+    "referenceDuration": 4.6,
+    "description": "整句缩小退向远处，缓缓淡出",
+    "tags": [
+      "远方",
+      "再见",
+      "背影",
+      "离别"
+    ],
+    "version": 1,
+    "order": 7,
+    "features": {},
+    "minDuration": 2.8,
+    "maxChars": 10,
+    "energy": 0.25,
+    "accent": 2.85,
+    "controls": {
+      "intensity": true,
+      "accentAt": true
+    },
+    "timing": {
+      "attack": 0.08,
+      "entryEnd": 0.85
+    },
+    "text": "你的背影渐渐远去",
+    "highlight": "背影"
+  }
+]

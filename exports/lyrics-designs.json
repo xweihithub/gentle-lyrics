@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "motion": [
+    {
+      "name": "再起",
+      "layout": "tilt",
+      "enter": "waveIn",
+      "hold": "pulse",
+      "exit": "shrink",
+      "treat": "hardShadow",
+      "drive": 36
+    },
+    {
+      "name": "游弋",
+      "layout": "column",
+      "enter": "inkBleed",
+      "hold": "wave",
+      "exit": "drift",
+      "treat": "echoOutline",
+      "drive": 31
+    },
+    {
+      "name": "跳针",
+      "layout": "stack",
+      "enter": "neonOn",
+      "hold": "heartbeat",
+      "exit": "slice",
+      "treat": "hardShadow",
+      "drive": 91
+    }
+  ],
+  "style": [
+    {
+      "name": "湖畔",
+      "pattern": "moon",
+      "bg": "#072036",
+      "fg": "#fff0d3",
+      "accent": "#32c7a3",
+      "font": "StageSong",
+      "drive": 40
+    },
+    {
+      "name": "薄荷水母",
+      "pattern": "reef",
+      "bg": "#03535e",
+      "fg": "#eaffec",
+      "accent": "#65ffcf",
+      "font": "StageSong",
+      "drive": 58
+    },
+    {
+      "name": "蓝调唱片",
+      "pattern": "rays",
+      "bg": "#191759",
+      "fg": "#ffdb7a",
+      "accent": "#ff5366",
+      "font": "StageBlack",
+      "drive": 88
+    }
+  ]
+}

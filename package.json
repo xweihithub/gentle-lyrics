@@ -1,0 +1,28 @@
+{
+  "name": "gentle-lyrics",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sample": "node scripts/ensure-sample.mjs",
+    "prelyrics": "npm run sample",
+    "prearrange:dev": "npm run sample",
+    "pretemplates": "npm run sample",
+    "pretemplates:check": "npm run sample",
+    "pretemplates:dev": "npm run sample",
+    "lyrics": "node scripts/sync-lyrics.mjs && node scripts/build-motions.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "templates": "node scripts/build-motion-preview.mjs",
+    "templates:check": "node scripts/build-motion-preview.mjs && npx --yes hyperframes@0.9.52 check .hyperframes/demos/motion-library",
+    "templates:dev": "node scripts/build-motion-preview.mjs && npx --yes hyperframes@0.9.52 preview .hyperframes/demos/motion-library --background --port 3028",
+    "dev": "npm run lyrics && npx --yes hyperframes@0.9.52 preview",
+    "check": "npm run lyrics && npx --yes hyperframes@0.9.52 check",
+    "render": "npm run lyrics && npx --yes hyperframes@0.9.52 render",
+    "publish": "npm run lyrics && npx --yes hyperframes@0.9.52 publish",
+    "motions:build": "node scripts/build-motions.mjs",
+    "arrange": "node scripts/arrange.mjs",
+    "jizura:study": "node scripts/jizura/build.mjs",
+    "arrange:dev": "node scripts/arrangement/server.mjs --background",
+    "pretest": "npm run sample && node scripts/build-motions.mjs",
+    "arrange:align": "node scripts/realign.mjs"
+  }
+}

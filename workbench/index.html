@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>歌词编排 · Gentle Lyrics</title><link rel="stylesheet" href="/style.css"><script src="/vendor/player.js" defer></script><script type="module" src="/app.js"></script></head>
+<body><header><a class="brand" href="/">GENTLE <i>lyrics</i></a>
+<div class="song"><strong id="title"></strong><span id="artist"></span><span id="duration"></span></div>
+<div class="bar"><span id="song-tools" class="bar" hidden><span id="look" class="muted"></span><button id="backdrop" class="pill" type="button">换一个背景</button><button id="backdrop-back" class="pill" type="button" hidden>上一个</button><a id="save-config" href="/api/export" class="pill" download>导出编排</a>
+<details id="more" class="menu"><summary class="pill">更多</summary><div><button id="realign" type="button">优化歌词对齐</button><button id="rearrange" type="button">重新编排未锁定句子</button><a id="studio" href="http://localhost:3031/#project/arranged-song" target="_blank" rel="noopener">放大预览 ↗</a></div></details></span>
+<button id="library-toggle" class="pill" type="button">效果库</button><button id="import-toggle" class="pill strong" type="button">＋ 导入歌曲</button></div></header>
+<div id="status" role="status" hidden></div>
+<main>
+<section id="import-panel" hidden><div class="import-grid"><label class="upload">选择音频<input id="audio-file" type="file" accept="audio/*,.mp4"><span id="filename">MP3 / M4A / WAV / FLAC</span></label><label>歌曲名<input id="song-title" placeholder="从文件名自动填写"></label><label>歌手<input id="song-artist" placeholder="选填"></label><label class="lyric-input">已有歌词或 LRC<textarea id="lyrics-input" rows="3" placeholder="选填。不填写时，会在本机自动识别歌词。"></textarea></label></div><button id="analyze" class="primary">分析并自动编排</button><label class="lookup"><input id="lookup" type="checkbox" checked> 匹配公开歌词（仅查询歌名、歌手，音频不上传）</label></section>
+<section id="empty" hidden><h2>从一首喜欢的歌开始</h2><p>点右上角「导入歌曲」，会自动识别歌词、选择动效，生成可修改的预览。</p></section>
+<section id="workspace" hidden>
+<div class="score"><div class="list-head"><div class="seg small" role="radiogroup" aria-label="显示哪些句子"><input type="radio" name="filter" id="filter-featured"><label for="filter-featured" id="count-featured"></label><input type="radio" name="filter" id="filter-all"><label for="filter-all" id="count-all"></label></div><button id="review-count" type="button" title="跳到下一句待确认的歌词" hidden></button></div>
+<ol id="lines"></ol><p class="legend">点一句就只看这一句 · ↑ ↓ 换句</p></div>
+<section class="stage" aria-label="预览">
+<div id="designs" role="group" aria-label="画面风格"></div>
+<div class="screen"><hyperframes-player id="player-a" controls width="1080" height="1920"></hyperframes-player><hyperframes-player id="player-b" controls width="1080" height="1920"></hyperframes-player><div id="peek" class="peek" hidden><span id="peek-label"></span><video id="peek-video" loop muted playsinline></video></div><span id="updating" class="updating" hidden>更新中…</span></div>
+<a id="return-editor" href="/" hidden>返回编排</a>
+<div class="transport"><div class="seg" role="radiogroup" aria-label="播放方式"><input type="radio" name="mode" id="mode-loop" checked><label for="mode-loop">循环本句</label><input type="radio" name="mode" id="mode-follow"><label for="mode-follow">整首跟随</label></div><button id="replay" class="pill" type="button">重播本句</button><a id="watch" class="pill" href="/?watch=0">看整首</a></div>
+<div id="energy" class="energy" aria-label="全曲能量变化"></div>
+</section>
+<form id="editor" class="panel"><fieldset id="edit-fields">
+<div class="panel-head"><div><strong id="edit-number">本句编排</strong><span id="edit-sub" class="muted"></span></div><div class="stepper"><button id="prev" class="pill" type="button" aria-label="上一句">‹</button><span id="step-label"></span><button id="next" class="pill" type="button" aria-label="下一句">›</button></div></div>
+<nav id="panel-tabs" aria-label="编辑内容"><button type="button" data-pane="lyrics" aria-pressed="true">本句编排</button><button type="button" data-pane="motion">动效设计</button><button type="button" data-pane="style">视觉风格</button></nav>
+<div id="art-panel" class="scroll" hidden></div>
+<div class="scroll" id="lyric-panel">
+<div class="sec"><div class="sec-head"><span>点字选词，拖过几个字就是一个词</span><div id="pick-mode" class="seg small" role="radiogroup" aria-label="点字设为" hidden><input type="radio" name="pick" id="pick-highlight" checked><label for="pick-highlight">设重点词</label><input type="radio" name="pick" id="pick-effect"><label for="pick-effect">挪词效</label></div></div>
+<div id="picker" class="picker" role="group" aria-label="本句歌词逐字"></div>
+<p class="key"><i class="k"></i><span id="legend-highlight"></span><i class="k fx" id="legend-effect-mark"></i><span id="legend-effect"></span></p></div>
+<div class="sec"><div class="sec-head"><span>动作</span></div><div id="motions" class="options" role="group" aria-label="动作"></div><p id="motion-description" class="hint"></p></div>
+<div class="sec"><div class="sec-head"><span>词效</span><span class="muted">标「贴词」的和这句歌词对得上</span></div><div id="effects" class="options fx" role="group" aria-label="词效"></div><p id="effect-description" class="hint"></p></div>
+<div class="sec"><div class="pair"><div><div class="sec-head"><span>力度</span></div><div id="intensity-levels" class="seg" role="group" aria-label="力度"></div></div>
+<div><div class="sec-head"><span>和歌声对不上？<span class="muted">每点一次挪 0.1 秒</span></span></div><div class="nudge"><button id="earlier" class="pill" type="button">早一点</button><button id="later" class="pill" type="button">晚一点</button></div></div></div>
+<p id="intensity-note" class="hint" hidden></p><p id="review" class="review"></p></div>
+<details class="sec"><summary>歌词与时间微调</summary>
+<div class="two"><label>重点词<input id="highlight" required></label><label>词效作用的词<input id="effect-word" maxlength="8" placeholder="选词效后自动填写"></label></div>
+<label>歌词<input id="text" maxlength="20" required></label>
+<div class="two"><label>开始 / 秒<input id="start" type="number" step="0.001" min="0" required></label><label>结束 / 秒<input id="end" type="number" step="0.001" min="0" required></label></div>
+<label id="intensity-label">精确力度 <output id="intensity-value"></output><input id="intensity" type="range" min="0" max="1" step="0.001"></label>
+<label id="auto-accent-label" class="lock"><input id="auto-accent" type="checkbox" checked> 自动卡重点词</label><label id="accent-label">重点动作 / 秒<input id="accent" type="number" step="0.001" min="0" placeholder="保留模板时刻"></label><p id="timing-status" class="hint"></p>
+<input id="motion" type="hidden"><input id="effect" type="hidden"></details>
+<details class="sec"><summary>为什么这样编排</summary><p id="reason" class="reason"></p></details>
+</div>
+<div class="apply-row"><p id="apply-status" role="status">选一项就生效，预览自动重播本句。</p><label class="lock"><input type="checkbox" id="locked">锁定本句</label><button id="undo" type="button" class="pill" disabled>撤销</button></div>
+<div id="art-bottom" class="apply-row" hidden><p id="art-status" role="status">保存在本机，可随编排导出</p><button type="button" class="pill" id="art-undo" disabled>撤销设计</button></div>
+</fieldset></form>
+</section>
+<section id="library" aria-label="效果库" hidden><div class="lib-head"><div><strong>效果库</strong><span id="library-status" class="muted"></span></div><button id="library-retry" class="pill" type="button" hidden>重新生成小样</button></div><div id="library-body" class="lib-body"></div></section>
+</main></body></html>

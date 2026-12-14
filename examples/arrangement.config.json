@@ -1,0 +1,79 @@
+{
+  "$schema": "../lyrics.schema.json",
+  "schemaVersion": 1,
+  "song": {
+    "title": "倔强",
+    "artist": "愿望讲给我听"
+  },
+  "audio": {
+    "src": "assets/song-excerpt.m4a",
+    "sourceStart": 0,
+    "start": 0,
+    "duration": 11,
+    "volume": 1
+  },
+  "duration": 11,
+  "analysis": {
+    "summary": "数据结构示例；逐词时间和意图仅为演示，不是音频分析结果。",
+    "moods": [
+      "温柔",
+      "坚定"
+    ]
+  },
+  "sections": [
+    {
+      "id": "chorus_a",
+      "type": "chorus",
+      "label": "示例段落",
+      "start": 0,
+      "end": 11,
+      "energy": 0.6
+    }
+  ],
+  "lines": [
+    {
+      "text": "我和我最后的倔强",
+      "start": 0,
+      "end": 4.35,
+      "highlight": "倔强",
+      "motion": "砸落",
+      "id": "one",
+      "sectionId": "chorus_a",
+      "words": [
+        {
+          "text": "倔强",
+          "charStart": 6,
+          "charEnd": 8,
+          "start": 1.2,
+          "end": 3.6
+        }
+      ],
+      "plan": {
+        "emotion": "坚定",
+        "intent": "落定后挺起",
+        "energy": 0.6,
+        "intensity": 0.5,
+        "accentAt": 1.5,
+        "reason": "示例说明；本轮不会据此改变砸落动画。"
+      }
+    },
+    {
+      "text": "握紧双手绝对不放",
+      "start": 4.35,
+      "end": 7.68,
+      "highlight": "不放",
+      "motion": "合拢",
+      "id": "two",
+      "sectionId": "chorus_a"
+    },
+    {
+      "text": "下一站是不是天堂",
+      "start": 7.68,
+      "end": 11,
+      "highlight": "天堂",
+      "motion": "升起",
+      "id": "three",
+      "sectionId": "chorus_a"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "心跳",
+  "id": "heartbeat",
+  "referenceDuration": 4.6,
+  "description": "重点词一强一弱，双拍后恢复平静",
+  "tags": [
+    "心动",
+    "紧张",
+    "害怕",
+    "期待"
+  ],
+  "timingNote": "固定双拍示范，尚未跟随音频节拍",
+  "version": 1,
+  "order": 6,
+  "features": {},
+  "minDuration": 2.8,
+  "maxChars": 10,
+  "energy": 0.65,
+  "accent": 1.57,
+  "controls": {
+    "intensity": true,
+    "accentAt": true
+  },
+  "timing": {
+    "attack": 0.22,
+    "entryEnd": 0.7
+  }
+}

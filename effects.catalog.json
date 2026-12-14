@@ -1,0 +1,309 @@
+[
+  {
+    "id": "wind",
+    "name": "吹动",
+    "description": "字从根部被风吹弯再摇回，几道风痕从左侧掠过",
+    "triggers": [
+      "逆风",
+      "风中",
+      "微风",
+      "随风",
+      "风",
+      "吹",
+      "飘",
+      "摇曳"
+    ],
+    "avoid": [
+      "砸落",
+      "飞升消失",
+      "飘散"
+    ],
+    "order": 1,
+    "sample": {
+      "text": "我在风中大声的唱",
+      "word": "风中"
+    },
+    "sticker": true
+  },
+  {
+    "id": "tremble",
+    "name": "颤抖",
+    "description": "小汗滴弹出，字轻抖后回稳",
+    "triggers": [
+      "紧张",
+      "害怕",
+      "颤抖",
+      "发抖",
+      "不安",
+      "慌张",
+      "怕",
+      "抖",
+      "慌"
+    ],
+    "negatable": true,
+    "avoid": [
+      "砸落",
+      "飞升消失",
+      "飘散"
+    ],
+    "order": 2,
+    "sample": {
+      "text": "只怕自己投降",
+      "word": "怕"
+    },
+    "linger": 0,
+    "sticker": true
+  },
+  {
+    "id": "frenzy",
+    "name": "狂舞",
+    "description": "字踩着鼓点大幅跳起、左右甩动，最后弹回原位",
+    "triggers": [
+      "疯狂",
+      "狂欢",
+      "放肆",
+      "尽情",
+      "疯",
+      "狂"
+    ],
+    "avoid": [
+      "砸落",
+      "飞升消失",
+      "飘散"
+    ],
+    "order": 3,
+    "sample": {
+      "text": "这一次为自己疯狂",
+      "word": "疯狂"
+    },
+    "sticker": false
+  },
+  {
+    "id": "halo",
+    "name": "神光",
+    "description": "小星星弹出、眨眼，带两颗短促闪星",
+    "triggers": [
+      "发光",
+      "闪耀",
+      "光芒",
+      "闪亮",
+      "神",
+      "光",
+      "亮"
+    ],
+    "excludes": [
+      "眼神",
+      "神经",
+      "光阴",
+      "亮相"
+    ],
+    "avoid": [
+      "砸落",
+      "飞升消失",
+      "飘散"
+    ],
+    "order": 4,
+    "linger": 0,
+    "sample": {
+      "text": "我就是我自己的神",
+      "word": "神",
+      "motion": "升起"
+    },
+    "sticker": true
+  },
+  {
+    "id": "shout",
+    "name": "声波",
+    "description": "字随鼓点鼓起，两侧一圈圈声波向外扩散",
+    "triggers": [
+      "大声",
+      "呐喊",
+      "呼喊",
+      "高歌",
+      "喊",
+      "吼",
+      "唱"
+    ],
+    "avoid": [
+      "砸落",
+      "飞升消失",
+      "飘散"
+    ],
+    "order": 5,
+    "sample": {
+      "text": "就这一次让我大声唱",
+      "word": "大声"
+    },
+    "sticker": true
+  },
+  {
+    "id": "feather",
+    "name": "羽毛",
+    "description": "两片线描羽毛从字旁画出，左右摇摆着飘落",
+    "triggers": [
+      "翅膀",
+      "羽毛",
+      "飞翔",
+      "飞舞",
+      "飞",
+      "羽"
+    ],
+    "avoid": [
+      "砸落",
+      "飞升消失",
+      "飘散"
+    ],
+    "order": 6,
+    "sample": {
+      "text": "看到了我的翅膀",
+      "word": "翅膀"
+    },
+    "sticker": true
+  },
+  {
+    "id": "phoenix",
+    "name": "凤凰",
+    "description": "金红小凤凰收翼、振翅上扬，尾羽散成火星",
+    "triggers": [
+      "凤凰",
+      "凤鸟",
+      "火凤"
+    ],
+    "avoid": [
+      "砸落",
+      "飞升消失",
+      "飘散"
+    ],
+    "order": 6.5,
+    "linger": 0,
+    "sample": {
+      "text": "才能出现凤凰",
+      "word": "凤凰",
+      "motion": "升起"
+    },
+    "sticker": true
+  },
+  {
+    "id": "flame",
+    "name": "火苗",
+    "description": "带表情的小火苗挤压跳动，贴近重点词",
+    "triggers": [
+      "燃烧",
+      "火焰",
+      "火烧",
+      "火",
+      "烧",
+      "燃"
+    ],
+    "avoid": [
+      "砸落",
+      "飞升消失",
+      "飘散"
+    ],
+    "order": 7,
+    "linger": 0,
+    "sample": {
+      "text": "你说被火烧过",
+      "word": "火烧"
+    },
+    "sticker": true
+  },
+  {
+    "id": "heaven",
+    "name": "天光",
+    "description": "字的上方云开一角蓝天，几束暖光穿过云缝斜洒下来缓缓呼吸；字被照亮、轻轻托起，光里有星点飘落",
+    "triggers": [
+      "天堂",
+      "天空",
+      "天上",
+      "云端",
+      "天",
+      "云"
+    ],
+    "excludes": [
+      "今天",
+      "明天",
+      "昨天",
+      "每天",
+      "天天",
+      "聊天",
+      "天真"
+    ],
+    "avoid": [
+      "砸落",
+      "飞升消失",
+      "飘散"
+    ],
+    "order": 8,
+    "linger": 0.6,
+    "echoes": [
+      {
+        "fill": "#FFDF8A",
+        "blur": 9
+      },
+      {
+        "fill": [
+          "#E9BC55",
+          "#8C6550"
+        ],
+        "front": true
+      }
+    ],
+    "sample": {
+      "text": "下一站是不是天堂",
+      "word": "天堂"
+    },
+    "sticker": true
+  },
+  {
+    "id": "notes",
+    "name": "音符",
+    "description": "三枚彩色小音符短促蹦跳",
+    "triggers": [
+      "旋律",
+      "啦",
+      "唱",
+      "歌",
+      "哼"
+    ],
+    "runs": true,
+    "avoid": [
+      "砸落",
+      "飞升消失",
+      "飘散"
+    ],
+    "order": 9,
+    "sample": {
+      "text": "啦啦啦啦啦啦啦啦",
+      "word": "啦啦啦啦啦啦啦啦"
+    },
+    "linger": 0,
+    "sticker": true
+  },
+  {
+    "id": "sink",
+    "name": "下沉",
+    "description": "字一沉一歪像被压低；前面有「不能、别」时沉下去又倔强地弹回来",
+    "triggers": [
+      "绝望",
+      "失望",
+      "坠落",
+      "沉没",
+      "沉",
+      "坠",
+      "落"
+    ],
+    "negatable": true,
+    "avoid": [
+      "砸落",
+      "飞升消失",
+      "飘散"
+    ],
+    "order": 10,
+    "sample": {
+      "text": "就算失望不能绝望",
+      "word": "失望"
+    },
+    "sticker": false
+  }
+]

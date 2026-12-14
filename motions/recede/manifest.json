@@ -1,0 +1,27 @@
+{
+  "name": "远去",
+  "id": "recede",
+  "referenceDuration": 4.6,
+  "description": "整句缩小退向远处，缓缓淡出",
+  "tags": [
+    "远方",
+    "再见",
+    "背影",
+    "离别"
+  ],
+  "version": 1,
+  "order": 7,
+  "features": {},
+  "minDuration": 2.8,
+  "maxChars": 10,
+  "energy": 0.25,
+  "accent": 2.85,
+  "controls": {
+    "intensity": true,
+    "accentAt": true
+  },
+  "timing": {
+    "attack": 0.08,
+    "entryEnd": 0.85
+  }
+}

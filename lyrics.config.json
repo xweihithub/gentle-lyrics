@@ -1,0 +1,44 @@
+{
+  "$schema": "./lyrics.schema.json",
+  "schemaVersion": 1,
+  "song": {
+    "title": "倔强",
+    "artist": "愿望讲给我听"
+  },
+  "audio": {
+    "src": "assets/song-excerpt.m4a",
+    "sourceStart": 0,
+    "start": 0,
+    "duration": 11,
+    "volume": 1
+  },
+  "duration": 11,
+  "analysis": {},
+  "sections": [],
+  "lines": [
+    {
+      "text": "我和我最后的倔强",
+      "start": 0,
+      "end": 4.35,
+      "highlight": "倔强",
+      "motion": "砸落",
+      "id": "one"
+    },
+    {
+      "text": "握紧双手绝对不放",
+      "start": 4.35,
+      "end": 7.68,
+      "highlight": "不放",
+      "motion": "合拢",
+      "id": "two"
+    },
+    {
+      "text": "下一站是不是天堂",
+      "start": 7.68,
+      "end": 11,
+      "highlight": "天堂",
+      "motion": "升起",
+      "id": "three"
+    }
+  ]
+}

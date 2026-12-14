@@ -1,0 +1,1 @@
+Subset and renamed Moon Lyrics Serif, based on Adobe Source Han Serif SC Medium. Original copyright notices retained in the font and LICENSE.txt. Only the glyphs used in this short preview are included.

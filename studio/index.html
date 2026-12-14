@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>句间 · 歌词创作工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/player.js" defer></script><script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="句间歌词工作台"><span class="brand-mark">句</span><span>句间<small>LYRICS ATELIER</small></span></a>
+    <div class="project-name"><strong id="song-title">倔强</strong><span>歌词动效习作</span><i></i><span id="save-status" role="status">正在载入</span></div>
+    <div class="header-actions"><button id="undo" class="icon-button" title="撤销（⌘Z）" aria-label="撤销">↶</button><button id="redo" class="icon-button" title="重做（⌘⇧Z）" aria-label="重做">↷</button><span class="divider"></span><button id="export" class="primary">导出作品 <span>↗</span></button></div>
+  </header>
+  <nav class="workflow" aria-label="创作流程"><span class="step complete"><i>✓</i>歌曲与片段</span><span class="flow-line"></span><span class="step complete"><i>✓</i>初始编排</span><span class="flow-line"></span><span class="step current"><i>03</i>逐句打磨</span><div class="workflow-tail">三句小样 <span>·</span> 本地保存</div></nav>
+  <main class="workspace" id="workspace">
+    <aside class="lyrics-panel">
+      <div class="panel-heading"><h1>歌词编排 <span id="line-count">03</span></h1><button id="play-all" class="text-button">播放全片 ↗</button></div>
+      <div class="song-card"><span class="record-icon">♪</span><div><strong id="song-label">倔强 · 治愈版</strong><p id="artist"></p></div><span class="file-tag">M4A</span></div>
+      <div class="section-caption"><span>片段 01</span><span id="total-duration">00:00 – 00:11</span></div>
+      <ol id="lyrics-list"></ol>
+      <div class="lyrics-help"><span>✧</span><p>选一句，听听它的另一种表达。<br>调满意后锁定，留下你的选择。</p></div>
+      <div class="panel-foot"><span class="dot"></span><span id="saved-count">原有三句编排已载入</span></div>
+    </aside>
+    <section class="preview-panel" aria-label="成片预览">
+      <div class="preview-heading"><span>成片预览</span><span class="preview-format">9:16 <i>·</i> 1080P</span><button id="fullscreen" class="text-button" aria-label="放大预览">⛶</button></div>
+      <div class="preview-stage" id="preview-stage">
+        <div class="video-shell"><hyperframes-player id="player" width="1080" height="1920" shader-loading="player"></hyperframes-player></div>
+        <div class="loading-overlay" id="preview-loading">正在准备画面…</div>
+        <div class="audition-badge" id="audition-badge" hidden>试听中 · 尚未采用</div>
+      </div>
+      <div class="transport"><button id="previous" class="icon-button" aria-label="上一句">‹</button><button id="play" class="play-button" aria-label="播放">▶</button><button id="next" class="icon-button" aria-label="下一句">›</button><output id="clock">00:00.00 / 00:11.00</output><button id="loop" class="toggle-button" aria-pressed="false">↻ 循环本句</button><button id="mute" class="icon-button" aria-label="静音" title="静音">♪</button></div>
+      <p class="preview-hint">空格播放 / 暂停 <span>·</span> 点击下方时间线可跳转</p>
+    </section>
+    <aside class="inspector">
+      <div class="inspector-tabs" role="tablist"><button id="tab-line" class="active" role="tab" aria-selected="true">本句调整</button><button id="tab-style" role="tab" aria-selected="false">当前画面</button></div>
+      <section id="line-inspector">
+        <div class="selected-heading"><span id="selected-number">第 01 句</span><button id="lock" class="lock-button" aria-pressed="false">◇ 锁定本句</button></div>
+        <h2 id="selected-text"></h2>
+        <div class="field-heading"><label for="highlight">强调哪个词</label><span>可在上方划选文字</span></div>
+        <div class="highlight-field"><input id="highlight" autocomplete="off" aria-label="强调词"><span>重点</span></div>
+        <section id="close-controls" class="close-controls" hidden aria-label="合拢动作调节">
+          <div class="close-heading"><strong>让重点向内收拢</strong><button id="close-preset">突出收拢 ↗</button></div>
+          <p id="close-target">两侧靠近 → 收紧 → 停留</p>
+          <div class="field-heading"><label for="close-spread">拉开距离</label><output id="close-spread-value">1.0×</output></div>
+          <input id="close-spread" type="range" min="0" max="1" step="0.05">
+          <div class="range-labels"><span>小幅靠近</span><span>从更远处收拢</span></div>
+          <div class="field-heading squeeze-heading"><label for="close-squeeze">收紧程度</label><output id="close-squeeze-value">0%</output></div>
+          <input id="close-squeeze" type="range" min="0" max="1" step="0.05">
+          <div class="range-labels"><span>松一些</span><span>字距更紧，握住不放</span></div>
+          <p class="close-hint">拖动后自动循环本句；点击「采用修改」保存。</p>
+        </section>
+        <section id="ascend-controls" class="close-controls" hidden aria-label="飞升动作调节"></section>
+        <div class="field-heading motion-heading"><strong>动作模板</strong><span>点选 · 带音乐试听</span></div>
+        <div id="motion-grid" class="motion-grid"></div>
+        <div class="motion-explanation" id="motion-explanation"><span id="motion-name"></span><p id="motion-description"></p></div>
+        <div class="intensity-field" id="intensity-field"><div class="field-heading"><label id="intensity-label" for="intensity">动作力度</label><output id="intensity-value">100%</output></div><input id="intensity" type="range" min="0" max="1" step="0.05"><div class="range-labels"><span id="intensity-low">轻一点</span><span id="intensity-high">更明显</span></div><p id="ascend-hint" class="close-hint" hidden></p></div>
+        <div class="compare-actions" id="compare-controls"><button id="compare-original" aria-pressed="false">▷ 试听原始效果</button><button id="compare-edit" aria-pressed="false">▷ 试听当前调整</button></div>
+        <details class="timing-details"><summary>微调时间 <span id="line-time"></span></summary><div class="timing-grid"><label>开始 / 秒<input id="start" type="number" step="0.01" min="0"></label><label>结束 / 秒<input id="end" type="number" step="0.01" min="0"></label></div><p>修改会在试听或采用时更新，请留意与前后句的衔接。</p></details>
+        <div class="edit-actions"><button id="discard" class="secondary">恢复已保存</button><button id="apply" class="primary">采用修改</button></div>
+        <div class="edit-state" id="edit-state">当前为已保存的编排</div>
+      </section>
+      <section id="style-inspector" hidden><p class="eyebrow">THE LOOK</p><h2>日光、草影与手写字</h2><p class="style-description">让文字有自己的情绪，也让画面留有呼吸。</p><dl><div><dt>字体</dt><dd>小赖体</dd></div><div><dt>画面</dt><dd>暖日光 · 野草</dd></div><div><dt>歌词布局</dt><dd>底部单行</dd></div><div><dt>输出</dt><dd>1080 × 1920 / 30 fps</dd></div></dl><div class="palette"><i style="background:#f5f2e9"></i><i style="background:#53624d"></i><i style="background:#8c6550"></i><i style="background:#b7bf9b"></i></div><p class="style-note">这次先打磨三句的动作与重点，沿用当前画面组合。</p></section>
+    </aside>
+  </main>
+  <section class="timeline" aria-label="歌词时间线"><div class="timeline-label"><strong>片段时间线</strong><span>11.00s</span><small id="wave-note">读取音频波形…</small></div><div class="timeline-body"><div class="ruler" id="ruler"></div><div id="scrub" class="scrub" role="slider" aria-label="播放位置" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" tabindex="0"><canvas id="waveform"></canvas><div class="timeline-clips" id="timeline-clips"></div><div class="playhead" id="playhead"><i></i></div></div></div></section>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <dialog id="export-dialog"><div class="dialog-heading"><div><p class="eyebrow">READY WHEN YOU ARE</p><h2>把这份表达带走。</h2></div><button id="close-export" class="icon-button" aria-label="关闭导出">×</button></div><p>导出已保存的版本。试听中的修改需要先采用。</p><div class="export-summary"><span>竖屏 1080P</span><span>30 fps</span><span>11 秒</span></div><button id="render-video" class="primary">生成 MP4 预览版</button><a class="secondary download-config" href="/api/config" download>下载编排 JSON ↗</a><p id="render-status" role="status"></p><a id="download-video" class="primary" href="/api/video" download hidden>下载 MP4 ↗</a></dialog>
+</body>
+</html>

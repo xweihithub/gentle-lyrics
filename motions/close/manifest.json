@@ -1,0 +1,40 @@
+{
+  "name": "合拢",
+  "id": "close",
+  "referenceDuration": 3.33,
+  "description": "两侧收拢，重点词拉紧",
+  "tags": [
+    "握紧",
+    "拥抱",
+    "不放",
+    "守护"
+  ],
+  "version": 1,
+  "order": 2,
+  "features": {},
+  "minDuration": 2.8,
+  "maxChars": 10,
+  "energy": 0.45,
+  "accent": 1.69,
+  "controls": {
+    "intensity": true,
+    "accentAt": true,
+    "closeSpread": true,
+    "closeSqueeze": true
+  },
+  "timing": {
+    "attack": 0.36,
+    "entryEnd": 1.13,
+    "variants": [
+      {
+        "controls": [
+          "closeSpread",
+          "closeSqueeze"
+        ],
+        "accent": 1.56,
+        "attack": 0.32,
+        "entryEnd": 1.2
+      }
+    ]
+  }
+}
